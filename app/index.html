@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TagCheck — Real Black Friday deals, checked by hand</title>
+<meta name="description" content="Black Friday and Cyber Monday deals that were actually read at the store, with the usual price, the discount, an honest verdict and the time the price was checked.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-head">
+  <p class="brand">Tag<span>Check</span></p>
+  <h1>Black Friday deals, checked by hand</h1>
+  <p class="lede">Every price below was read at the store named — or in a deals source that names the store — on November 28, 2026. Each listing shows the sale price, the usual price, the discount those two numbers make, an honest verdict on whether it is really a deal, and when the price was checked.</p>
+</header>
+
+<section class="toolbar" id="toolbar" aria-label="Search and filters">
+  <label class="field grow">
+    <span>Search</span>
+    <input type="search" id="search" placeholder="Try “OLED”, “AirPods”, “vacuum”…" autocomplete="off">
+  </label>
+  <label class="field">
+    <span>Category</span>
+    <select id="category"></select>
+  </label>
+  <label class="field">
+    <span>Store</span>
+    <select id="store"></select>
+  </label>
+  <label class="field">
+    <span>At least</span>
+    <select id="min-discount">
+      <option value="0">Any discount</option>
+      <option value="25">25% off</option>
+      <option value="40">40% off</option>
+      <option value="50">50% off</option>
+    </select>
+  </label>
+  <label class="field">
+    <span>Sort by</span>
+    <select id="sort">
+      <option value="discount">Biggest discount</option>
+      <option value="saving">Biggest saving</option>
+      <option value="priceAsc">Lowest price</option>
+      <option value="priceDesc">Highest price</option>
+    </select>
+  </label>
+</section>
+
+<p class="count" id="count" role="status"></p>
+
+<main>
+  <section id="list-view"></section>
+  <section id="detail-view" hidden></section>
+</main>
+
+<footer class="site-foot">
+  <h2>How these deals were checked</h2>
+  <p>Each price was read at the store's own product page, or in a deals source that names the store and the price, and written down with the time it was read (shown on every card, in UTC). The discount is always computed from the two prices shown, never typed in on its own. The verdict is our own reading of the evidence: whether the comparison price is one the item really sells at, whether the price matches the best seen for it, and whether the same product is cheaper somewhere else this week. Prices move during the sale — if a store's page disagrees with this page, the store's page is right.</p>
+  <p class="foot-note">TagCheck is a static page: it loads nothing from the network, sets no cookies, and the only links out are the store links on each deal.</p>
+</footer>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>
