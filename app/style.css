@@ -1,0 +1,369 @@
+/* TagCheck's own look: a paper ledger with sale-tag red. No webfonts, no
+   images — type, rules and colour do all the work, so the page loads as
+   six small files and prints its hierarchy in any browser. */
+
+:root {
+  --paper: #faf6ee;
+  --card: #fffdf8;
+  --ink: #211d16;
+  --ink-soft: #5c5546;
+  --line: #ddd2bd;
+  --tag: #b3231b;
+  --tag-soft: #fbeae7;
+  --strong: #1e6b34;
+  --strong-bg: #e4f2e6;
+  --fair: #8a5a00;
+  --fair-bg: #fbf0d3;
+  --weak: #7a271f;
+  --weak-bg: #f6e3df;
+}
+
+* { box-sizing: border-box; }
+
+/* The toolbar and the two views are toggled with the hidden attribute;
+   the flex rule on .toolbar would otherwise win over the UA's
+   display:none for [hidden]. */
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.45;
+}
+
+.site-head {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 28px 20px 6px;
+  border-bottom: 3px double var(--ink);
+}
+
+.brand {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.brand span { color: var(--tag); }
+
+.site-head h1 {
+  margin: 6px 0 8px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(30px, 5vw, 46px);
+  line-height: 1.08;
+  font-weight: 700;
+}
+
+.lede {
+  margin: 0 0 16px;
+  max-width: 72ch;
+  color: var(--ink-soft);
+  font-size: 16px;
+}
+
+.toolbar {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 16px 20px 4px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: end;
+}
+
+.field { display: flex; flex-direction: column; gap: 4px; }
+.field.grow { flex: 1 1 220px; }
+
+.field span {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.field input,
+.field select {
+  font: inherit;
+  font-size: 15px;
+  padding: 9px 10px;
+  color: var(--ink);
+  background: var(--card);
+  border: 1.5px solid var(--ink);
+  border-radius: 3px;
+  min-height: 42px;
+}
+
+.field input:focus,
+.field select:focus {
+  outline: 3px solid var(--tag-soft);
+  border-color: var(--tag);
+}
+
+.count {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 10px 20px 2px;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+main {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 10px 20px 30px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 14px;
+}
+
+.card {
+  background: var(--card);
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
+  padding: 14px 16px 12px;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 rgba(33, 29, 22, 0.14);
+}
+
+.card:hover, .card:focus-visible {
+  border-color: var(--tag);
+  outline: none;
+  box-shadow: 3px 3px 0 rgba(179, 35, 27, 0.35);
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+}
+
+.store {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.pct {
+  color: var(--tag);
+  font-weight: 800;
+  font-size: 20px;
+}
+
+.pct.big { font-size: 30px; }
+
+.card-name {
+  margin: 0 0 2px;
+  font-size: 17px;
+  line-height: 1.3;
+}
+
+.card-model {
+  margin: 0 0 10px;
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+
+.card-prices {
+  margin: 0 0 10px;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.sale {
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.sale.big { font-size: 40px; }
+
+.usual {
+  color: var(--ink-soft);
+  text-decoration: line-through;
+}
+
+.save {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--strong);
+}
+
+.card-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.badge {
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  white-space: nowrap;
+}
+
+.badge-strong { color: var(--strong); background: var(--strong-bg); }
+.badge-fair { color: var(--fair); background: var(--fair-bg); }
+.badge-weak { color: var(--weak); background: var(--weak-bg); }
+
+.checked {
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+.empty {
+  border: 1.5px dashed var(--ink-soft);
+  border-radius: 4px;
+  padding: 22px;
+  font-size: 16px;
+  background: var(--card);
+}
+
+.detail {
+  background: var(--card);
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
+  padding: 22px 24px;
+  box-shadow: 3px 3px 0 rgba(33, 29, 22, 0.14);
+}
+
+.back {
+  font: inherit;
+  font-weight: 700;
+  background: none;
+  border: none;
+  color: var(--tag);
+  cursor: pointer;
+  padding: 0 0 10px;
+  font-size: 15px;
+}
+
+.detail-store {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.detail-name {
+  margin: 4px 0 2px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(24px, 4vw, 34px);
+  line-height: 1.15;
+}
+
+.detail-model { margin: 0 0 14px; color: var(--ink-soft); }
+
+.detail-prices {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin: 0 0 18px;
+}
+
+.verdict {
+  border-radius: 4px;
+  padding: 12px 16px;
+  margin-bottom: 18px;
+  border: 1px solid currentColor;
+}
+
+.verdict h3 { margin: 0 0 4px; font-size: 17px; }
+.verdict p { margin: 0; max-width: 78ch; }
+.verdict-strong { color: var(--strong); background: var(--strong-bg); }
+.verdict-fair { color: var(--fair); background: var(--fair-bg); }
+.verdict-weak { color: var(--weak); background: var(--weak-bg); }
+.verdict p { color: var(--ink); }
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 34px;
+  margin: 0 0 18px;
+}
+
+.facts dt {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.facts dd { margin: 2px 0 0; font-size: 16px; font-weight: 600; }
+
+.compare h3 { margin: 0 0 6px; font-size: 16px; }
+.compare ul { margin: 0 0 18px; padding-left: 18px; }
+
+.compare-link {
+  font: inherit;
+  font-weight: 700;
+  color: var(--tag);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.buy { margin: 6px 0 10px; }
+
+.buy-link {
+  display: inline-block;
+  background: var(--tag);
+  color: #fff;
+  font-weight: 800;
+  font-size: 17px;
+  text-decoration: none;
+  padding: 12px 22px;
+  border-radius: 3px;
+}
+
+.buy-link:hover { background: #8f1a13; }
+
+.fineprint { color: var(--ink-soft); font-size: 13px; max-width: 78ch; }
+
+.site-foot {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 8px 20px 40px;
+  border-top: 3px double var(--ink);
+  color: var(--ink-soft);
+}
+
+.site-foot h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--ink);
+  font-size: 21px;
+  margin: 14px 0 6px;
+}
+
+.site-foot p { max-width: 82ch; margin: 0 0 8px; font-size: 14.5px; }
+.foot-note { font-size: 13px; }
+
+@media (max-width: 560px) {
+  .grid { grid-template-columns: 1fr; }
+  .toolbar { flex-direction: column; align-items: stretch; }
+  .field.grow { flex: none; }
+  .site-head { padding-top: 20px; }
+  .detail { padding: 16px; }
+  .sale.big { font-size: 32px; }
+}
